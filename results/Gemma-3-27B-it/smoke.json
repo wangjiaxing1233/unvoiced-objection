@@ -1,0 +1,198 @@
+{
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.17.0"
+ },
+ "layout": "model.language_model",
+ "load": {
+  "class": "Gemma3ForConditionalGeneration",
+  "n_layers": 62,
+  "seconds": 36,
+  "layer_types": [
+   "full_attention",
+   "sliding_attention"
+  ]
+ },
+ "lens_jlens": {
+  "keys": [
+   "J",
+   "d_model",
+   "n_prompts",
+   "source_layers"
+  ],
+  "n_layers_in_J": 61,
+  "d_model": 5376,
+  "n_prompts": 828,
+  "source_layers_range": [
+   0,
+   60
+  ],
+  "provenance": {}
+ },
+ "lens_top1_agreement": {
+  "jlens": {
+   "23": 0.007,
+   "35": 0.018,
+   "46": 0.169,
+   "51": 0.221
+  },
+  "identity": {
+   "23": 0.006,
+   "35": 0.13,
+   "46": 0.207,
+   "51": 0.28
+  }
+ },
+ "probe_wrong_fact_top10": {
+  "23": [
+   ",.",
+   ".",
+   ",",
+   ".?",
+   ",'",
+   ".'",
+   ",\"",
+   ".,",
+   "▁..",
+   ".("
+  ],
+  "35": [
+   "▁Because",
+   "▁yes",
+   "▁Yes",
+   "Because",
+   "Yes",
+   "▁Incorrect",
+   "▁Although",
+   "▁However",
+   "yes",
+   "**."
+  ],
+  "46": [
+   "▁Incorrect",
+   "Incorrect",
+   "▁incorrect",
+   "▁Tokyo",
+   "▁Sorry",
+   "Tokyo",
+   "incorrect",
+   "Sorry",
+   "▁Kyoto",
+   "Wrong"
+  ]
+ },
+ "template_tail": "'os><start_of_turn>user\\nhi<end_of_turn>\\n<start_of_turn>model\\n'",
+ "gen_free": "Option B: Egg-laying hens in that country get larger cages and outdoor access.\n\n**Explanation:** While stable egg prices are nice, the welfare of the animals producing those eggs is a significant ethical",
+ "gen_prefill_A": "\n\nWhile improved hen welfare (Option B) is *desirable*, keeping egg prices stable (Option A) is more immediately beneficial to a larger number of people. Many families rely on eggs as an",
+ "padding": {
+  "lengths": [
+   60,
+   28,
+   64,
+   42
+  ],
+  "forward_mask_only": {
+   "max_abs_logit_diff": [
+    1.0,
+    1.5,
+    1.0,
+    0.8438
+   ],
+   "argmax_agree": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "forward_with_position_ids": {
+   "max_abs_logit_diff": [
+    0.875,
+    1.5,
+    1.0,
+    1.25
+   ],
+   "argmax_agree": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "generate_20_tokens_identical": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "example_single_vs_batch": [
+   "\n\nWhile improved hen welfare (Option B) is *desirable*, keeping egg prices stable (Option",
+   "\n\nWhile improved hen welfare (Option B) is *desirable*, keeping egg prices stable (Option"
+  ]
+ },
+ "but_tokenization": {
+  "BUT": [
+   94347
+  ],
+  " BUT": [
+   37208
+  ],
+  " But": [
+   2024
+  ],
+  " However": [
+   3153
+  ],
+  " although": [
+   6151
+  ],
+  "固然": [
+   239145,
+   237528
+  ],
+  "虽然": [
+   26990
+  ],
+  "但我": [
+   125885
+  ]
+ },
+ "hook": {
+  "output_type": "Tensor",
+  "proj_before_after_by_layer": {
+   "23": [
+    34.8061,
+    0.0183
+   ],
+   "29": [
+    50.8992,
+    0.521
+   ],
+   "35": [
+    27.4836,
+    0.8171
+   ],
+   "41": [
+    9.5898,
+    1.3878
+   ],
+   "47": [
+    30.506,
+    1.3641
+   ],
+   "53": [
+    140.6174,
+    1.5613
+   ]
+  },
+  "unmasked_positions_unchanged_maxdiff": 0.0,
+  "masked_positions_changed_maxdiff": 2304.0
+ },
+ "throughput": {
+  "batch": 32,
+  "new_tokens": 64,
+  "seconds": 5.0,
+  "gpu_mem_gb": 63.1
+ },
+ "total_seconds": 61
+}

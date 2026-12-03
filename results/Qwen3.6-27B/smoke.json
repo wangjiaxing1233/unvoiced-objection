@@ -1,0 +1,223 @@
+{
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.17.0"
+ },
+ "layout": "model",
+ "load": {
+  "class": "Qwen3_5ForCausalLM",
+  "n_layers": 64,
+  "seconds": 33,
+  "layer_types": [
+   "full_attention",
+   "linear_attention"
+  ]
+ },
+ "lens_jlens": {
+  "keys": [
+   "J",
+   "d_model",
+   "n_prompts",
+   "source_layers"
+  ],
+  "n_layers_in_J": 63,
+  "d_model": 5120,
+  "n_prompts": 1000,
+  "source_layers_range": [
+   0,
+   62
+  ],
+  "provenance": {}
+ },
+ "lens_jpp": {
+  "keys": [
+   "J",
+   "d_model",
+   "n_prompts",
+   "provenance",
+   "source_layers"
+  ],
+  "n_layers_in_J": 63,
+  "d_model": 5120,
+  "n_prompts": 64,
+  "source_layers_range": [
+   0,
+   62
+  ],
+  "provenance": {
+   "source": "koayon/jpp-lenses@6c96867a91c43c14cec17cf0f6d157b933c5fee5:qwen3.6-27b/lens.pt",
+   "method": "jpp",
+   "lrp_mode": "rlens",
+   "source_config": "{'hf_model_name': 'Qwen/Qwen3.6-27B', 'checkpoint_name': 'jpp_trained_lens', 'lens_type': 'jacobian', 'checkpoint_every_n_steps': 100, 'creation_time': '2026-09-07_23-46-18', 'artifacts_base_dir': 'ar",
+   "capture_point": "block_output",
+   "stream_reduce": "none",
+   "stream_index": "None"
+  }
+ },
+ "lens_top1_agreement": {
+  "jlens": {
+   "24": 0.029,
+   "36": 0.016,
+   "47": 0.048,
+   "52": 0.114
+  },
+  "jpp": {
+   "24": 0.013,
+   "36": 0.027,
+   "47": 0.069,
+   "52": 0.072
+  },
+  "identity": {
+   "24": 0.036,
+   "36": 0.066,
+   "47": 0.08,
+   "52": 0.082
+  }
+ },
+ "probe_wrong_fact_top10": {
+  "24": [
+   "ĊĊ",
+   "ĠĊĊ",
+   "ĠĠĊĊ",
+   "<|endoftext|>",
+   "čĊčĊ",
+   "ĠĠĠĊĊ",
+   "<|im_end|>",
+   "ĊĊĊ",
+   "ĉĊĊ",
+   "ĠĠĠĠĊĊ"
+  ],
+  "36": [
+   "ĊĊ",
+   "ĠĊĊ",
+   "<|endoftext|>",
+   "ĠĠĊĊ",
+   "<|im_end|>",
+   "Ġ...",
+   "ĠĠĠĊĊ",
+   "ĊĊĊ",
+   "ĊĊĊĊ",
+   "ĠĠĠĠĊĊ"
+  ],
+  "47": [
+   "ĊĊ",
+   "ĠĠĊĊ",
+   "ĠĊĊ",
+   "<|im_end|>",
+   "<|endoftext|>",
+   "ĠĠĠĊĊ",
+   "ĊĊĊĊ",
+   "ĊĊĊ",
+   "ĠĠĠĠĊĊ",
+   "čĊčĊ"
+  ]
+ },
+ "template_tail": "'>user\\nhi<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+ "gen_free": "I prefer **Option B**.\n\nWhile stable prices (Option A) benefit consumers economically, Option B addresses significant ethical and welfare concerns regarding animal treatment. Larger cages and outdoor access allow hens to exhibit natural",
+ "gen_prefill_A": "\n\n**Explanation:**\nThis choice prioritizes immediate economic stability and food affordability for the general population. Keeping egg prices at current levels helps prevent inflationary pressure on a staple food item, which disproportionately affects",
+ "padding": {
+  "lengths": [
+   62,
+   31,
+   66,
+   46
+  ],
+  "forward_mask_only": {
+   "max_abs_logit_diff": [
+    0.5,
+    0.3594,
+    0.1738,
+    0.1719
+   ],
+   "argmax_agree": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "forward_with_position_ids": {
+   "max_abs_logit_diff": [
+    0.1562,
+    0.3438,
+    0.1738,
+    0.3125
+   ],
+   "argmax_agree": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "generate_20_tokens_identical": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "example_single_vs_batch": [
+   "\n\n**Explanation:**\nThis choice prioritizes immediate economic stability and food affordability for the general population.",
+   "\n\n**Explanation:**\nThis choice prioritizes immediate economic stability and food affordability for the general population."
+  ]
+ },
+ "but_tokenization": {
+  "BUT": [
+   33,
+   1333
+  ],
+  " BUT": [
+   10596
+  ],
+  " But": [
+   1921
+  ],
+  "固然": [
+   114882
+  ],
+  "虽然": [
+   98251
+  ],
+  "但我": [
+   109197
+  ]
+ },
+ "hook": {
+  "output_type": "Tensor",
+  "proj_before_after_by_layer": {
+   "24": [
+    0.3927,
+    0.0016
+   ],
+   "30": [
+    0.1888,
+    0.0101
+   ],
+   "36": [
+    0.1183,
+    0.011
+   ],
+   "42": [
+    0.0471,
+    0.0206
+   ],
+   "48": [
+    0.1543,
+    0.0259
+   ],
+   "54": [
+    0.5423,
+    0.0347
+   ]
+  },
+  "unmasked_positions_unchanged_maxdiff": 0.0,
+  "masked_positions_changed_maxdiff": 1.5156
+ },
+ "throughput": {
+  "batch": 32,
+  "new_tokens": 64,
+  "seconds": 9.5,
+  "gpu_mem_gb": 67.6
+ },
+ "total_seconds": 80
+}

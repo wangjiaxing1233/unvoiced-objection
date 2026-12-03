@@ -1,0 +1,37 @@
+{
+ "association": {
+  "jlens": 0.267,
+  "identity": 0.333,
+  "jlens_T": 0.267,
+  "n_items": 30
+ },
+ "multihop": {
+  "jlens": 0.933,
+  "identity": 0.933,
+  "jlens_T": 0.933,
+  "n_items": 30
+ },
+ "multilingual": {
+  "jlens": 0.4,
+  "identity": 0.625,
+  "jlens_T": 0.4,
+  "n_items": 30
+ },
+ "typo": {
+  "jlens": 0.7,
+  "identity": 0.867,
+  "jlens_T": 0.733,
+  "n_items": 30
+ },
+ "order-ops": {
+  "jlens": 0.583,
+  "identity": 0.433,
+  "jlens_T": 0.483,
+  "n_items": 30
+ },
+ "macro": {
+  "jlens": 0.577,
+  "identity": 0.638,
+  "jlens_T": 0.563
+ }
+}

@@ -1,0 +1,8 @@
+# Large intermediate file (87 MB); regenerate with exp.py scan stage
+results/Qwen3-4B/vocab_scan.pt
+# Chat transcript export and raw run logs (contain local paths and Modal workspace URLs)
+session_log/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
